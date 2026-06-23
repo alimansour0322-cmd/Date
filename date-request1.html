@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Go On a Date With Me? 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --rose:#E8637A; --blush:#F9D0D8; --cream:#FFF8F5; --charcoal:#2C2225; }
+    body { min-height:100vh; background:var(--cream); font-family:'Lato',sans-serif; color:var(--charcoal); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+    .hearts-bg { position:fixed; inset:0; pointer-events:none; z-index:0; }
+    .heart { position:absolute; font-size:1.4rem; opacity:0.18; animation:floatHeart linear infinite; }
+    @keyframes floatHeart { 0%{transform:translateY(110vh) rotate(-15deg);opacity:0} 10%{opacity:.18} 90%{opacity:.18} 100%{transform:translateY(-10vh) rotate(15deg);opacity:0} }
+    .page { position:relative; z-index:1; display:none; flex-direction:column; align-items:center; text-align:center; padding:2rem 1.5rem; max-width:520px; width:92vw; }
+    .page.active { display:flex; }
+    .card { background:#fff; border-radius:24px; padding:2.5rem 2rem 2rem; box-shadow:0 8px 40px rgba(232,99,122,.15); width:100%; max-height:92vh; overflow-y:auto; }
+    .emoji-big { font-size:3rem; margin-bottom:.8rem; display:block; }
+    h1 { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,5vw,2.1rem); line-height:1.25; margin-bottom:.5rem; }
+    h1 em { font-style:italic; color:var(--rose); }
+    .sub { font-size:.92rem; color:#9a7a80; margin-bottom:1.8rem; line-height:1.6; }
+    .btn-group { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:.5rem; }
+    .btn { padding:.75rem 2rem; border:none; border-radius:50px; font-family:'Lato',sans-serif; font-size:1rem; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+    .btn:hover { transform:scale(1.05); }
+    .btn-yes { background:var(--rose); color:#fff; box-shadow:0 4px 18px rgba(232,99,122,.35); }
+    .btn-no  { background:var(--blush); color:var(--rose); position:fixed; z-index:100; white-space:nowrap; }
+    label { display:block; text-align:left; font-size:.8rem; color:#9a7a80; letter-spacing:.05em; text-transform:uppercase; margin-bottom:.35rem; margin-top:1rem; }
+    select { width:100%; padding:.65rem 1rem; border:1.5px solid #f0dde2; border-radius:12px; font-family:'Lato',sans-serif; font-size:1rem; color:var(--charcoal); background:var(--cream); outline:none; transition:border-color .2s; -webkit-appearance:auto; }
+    select:focus { border-color:var(--rose); }
+    .day-row { display:flex; gap:.6rem; }
+    .day-row select:first-child { flex:0 0 90px; }
+    .day-row select:last-child  { flex:1; }
+    .btn-submit { margin-top:1.8rem; width:100%; padding:.85rem; background:var(--rose); color:#fff; border:none; border-radius:50px; font-size:1.05rem; cursor:pointer; box-shadow:0 4px 18px rgba(232,99,122,.35); transition:transform .15s,box-shadow .15s; }
+    .btn-submit:hover { transform:scale(1.03); }
+    .summary-item { background:var(--blush); border-radius:14px; padding:.75rem 1.1rem; margin-top:.75rem; text-align:left; display:flex; gap:.75rem; align-items:center; font-size:.95rem; }
+    .summary-item span:first-child { font-size:1.3rem; }
+    .spotify-wrap { border-radius:12px; overflow:hidden; margin-bottom:1.2rem; }
+    @media (prefers-reduced-motion:reduce) { .heart { animation:none; opacity:.08; } }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="card">
+    <span class="emoji-big">💌</span>
+    <h1>Will you go on a <em>date</em> with me?</h1>
+    <p class="sub">I promise good vibes, great food, and zero awkward silences.<br>Well… maybe one or two.</p>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="showPage('page2')">Yes! 💕</button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="card">
+
+    <div class="spotify-wrap">
+      <iframe src="https://open.spotify.com/embed/track/3hfolzO4M8gGnTNuTfQQXI?utm_source=generator&theme=0"
+        width="100%" height="80" frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy" style="display:block"></iframe>
+    </div>
+
+    <span class="emoji-big">🗓️</span>
+    <h1>Yay! Let's plan <em>our date</em> ✨</h1>
+    <p class="sub">Just fill this in and I'll handle the rest 😊</p>
+
+    <label>Which day works for you?</label>
+    <div class="day-row">
+      <select id="dayNum">
+        <option value="" disabled selected>Day</option>
+      </select>
+      <select id="dayMonth">
+        <option value="" disabled selected>Month</option>
+        <option>January</option><option>February</option><option>March</option>
+        <option>April</option><option>May</option><option>June</option>
+        <option>July</option><option>August</option><option>September</option>
+        <option>October</option><option>November</option><option>December</option>
+      </select>
+    </div>
+
+    <label>What time suits you?</label>
+    <select id="timeInput">
+      <option value="" disabled selected>Pick a time…</option>
+      <option>12:00 PM — Noon</option>
+      <option>1:00 PM</option>
+      <option>2:00 PM</option>
+      <option>3:00 PM</option>
+      <option>4:00 PM</option>
+      <option>5:00 PM</option>
+      <option>6:00 PM</option>
+      <option>7:00 PM</option>
+      <option>8:00 PM</option>
+      <option>9:00 PM</option>
+      <option>10:00 PM</option>
+    </select>
+
+    <label>What kind of food are you feeling?</label>
+    <select id="foodInput">
+      <option value="" disabled selected>Choose a cuisine…</option>
+      <option>☕ Just coffee & dessert</option>
+      <option>🍕 Italian</option>
+      <option>🍣 Japanese / Sushi</option>
+      <option>🌮 Mexican</option>
+      <option>🍔 American / Burgers</option>
+      <option>🥘 Middle Eastern</option>
+      <option>🍜 Chinese / Asian Fusion</option>
+      <option>🫕 Indian</option>
+      <option>🥗 Healthy / Vegan</option>
+      <option>🍕 Pizza & Pasta</option>
+      <option>🦞 Seafood</option>
+      <option>🧆 Mediterranean</option>
+      <option>🍛 Thai</option>
+      <option>Surprise me! 🎲</option>
+    </select>
+
+    <label>What would you like to do?</label>
+    <select id="activityInput">
+      <option value="" disabled selected>Pick an activity…</option>
+      <option>☕ Coffee & a long chat</option>
+      <option>🎬 Movie or cinema</option>
+      <option>🚶 Scenic walk / nature</option>
+      <option>🎳 Bowling</option>
+      <option>🎮 Arcade or games</option>
+      <option>🖼️ Museum or gallery</option>
+      <option>🌅 Sunset picnic</option>
+      <option>🎡 Theme park / fair</option>
+      <option>🎭 Live show or comedy night</option>
+      <option>🍦 Ice cream & exploring</option>
+      <option>🧗 Mini golf or climbing</option>
+      <option>🎨 Paint & sip class</option>
+      <option>Surprise me! 🎲</option>
+    </select>
+
+    <button class="btn-submit" onclick="submitDate()">Lock it in 💘</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="card">
+    <span class="emoji-big">🎉</span>
+    <h1>It's a <em>date!</em></h1>
+    <p class="sub">I cannot wait. Here's what we've got planned:</p>
+    <div class="summary-item"><span>📅</span><span id="summaryDay"></span></div>
+    <div class="summary-item"><span>⏰</span><span id="summaryTime"></span></div>
+    <div class="summary-item"><span>🍽️</span><span id="summaryFood"></span></div>
+    <div class="summary-item"><span>🎉</span><span id="summaryActivity"></span></div>
+    <p style="margin-top:1.6rem;color:#9a7a80;font-size:.88rem;line-height:1.6;">
+      I'll be counting down the days 🥰<br>See you then!
+    </p>
+  </div>
+</div>
+
+<script>
+  /* ── Populate day numbers ── */
+  const dayNumSel = document.getElementById('dayNum');
+  for (let d = 1; d <= 31; d++) {
+    const o = document.createElement('option');
+    o.textContent = d;
+    dayNumSel.appendChild(o);
+  }
+
+  /* ── Floating hearts ── */
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['❤️','🌹','💕','✨','💫','🌸','💖','🫶'];
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[i % emojis.length];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (6 + Math.random() * 10) + 's';
+    h.style.animationDelay   = (-Math.random() * 12) + 's';
+    h.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+    bg.appendChild(h);
+  }
+
+  /* ── Elusive No button ── */
+  const noBtn = document.getElementById('noBtn');
+  let placed = false;
+
+  function placeNoInitial() {
+    if (placed) return;
+    placed = true;
+    const yesBtn = document.querySelector('.btn-yes');
+    const r = yesBtn.getBoundingClientRect();
+    noBtn.style.left   = (r.right + 16) + 'px';
+    noBtn.style.top    = r.top + 'px';
+    noBtn.style.width  = r.width + 'px';
+    noBtn.style.height = r.height + 'px';
+  }
+
+  document.addEventListener('mousemove', e => { placeNoInitial(); flee(e.clientX, e.clientY); });
+  document.addEventListener('touchmove', e => { placeNoInitial(); flee(e.touches[0].clientX, e.touches[0].clientY); }, { passive:true });
+  document.addEventListener('touchstart',e => { placeNoInitial(); flee(e.touches[0].clientX, e.touches[0].clientY); }, { passive:true });
+
+  function flee(mx, my) {
+    if (!document.getElementById('page1').classList.contains('active')) return;
+    const r = noBtn.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const dist = Math.hypot(mx-cx, my-cy);
+    if (dist < 120) {
+      let dx=cx-mx, dy=cy-my;
+      const len=Math.hypot(dx,dy)||1; dx/=len; dy/=len;
+      const push=120-dist+60;
+      const pad=10;
+      let nx=Math.max(pad, Math.min(window.innerWidth -r.width -pad, r.left+dx*push));
+      let ny=Math.max(pad, Math.min(window.innerHeight-r.height-pad, r.top +dy*push));
+      noBtn.style.left=nx+'px'; noBtn.style.top=ny+'px';
+    }
+  }
+
+  /* ── Page navigation ── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id !== 'page1') noBtn.style.display = 'none';
+  }
+
+  /* ── Submit ── */
+  async function submitDate() {
+    const dayN  = document.getElementById('dayNum').value;
+    const dayM  = document.getElementById('dayMonth').value;
+    const time  = document.getElementById('timeInput').value;
+    const food  = document.getElementById('foodInput').value;
+    const act   = document.getElementById('activityInput').value;
+
+    if (!dayN || !dayM || !time || !food || !act) {
+      alert('Please fill everything in! 😊');
+      return;
+    }
+
+    const dayFormatted = dayN + ' ' + dayM;
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Sending… 💌';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://formspree.io/f/mwvdpzvd', {
+        method: 'POST',
+        headers: { 'Accept':'application/json', 'Content-Type':'application/json' },
+        body: JSON.stringify({ Day:dayFormatted, Time:time, Food:food, Activity:act })
+      });
+      if (!res.ok) throw new Error();
+    } catch(e) {
+      btn.textContent = 'Lock it in 💘';
+      btn.disabled = false;
+      alert('Something went wrong, please try again 😕');
+      return;
+    }
+
+    document.getElementById('summaryDay').textContent      = dayFormatted;
+    document.getElementById('summaryTime').textContent     = time;
+    document.getElementById('summaryFood').textContent     = food;
+    document.getElementById('summaryActivity').textContent = act;
+    showPage('page3');
+  }
+</script>
+</body>
+</html>
